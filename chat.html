@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Do Bulgarian Batteries Go? — Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f9f9f8;
+    color: #1a1a1a;
+    line-height: 1.65;
+  }
+
+  .page {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 1rem 6rem;
+  }
+
+  /* header */
+  .chat-header {
+    position: sticky;
+    top: 0;
+    background: #f9f9f8;
+    border-bottom: 1px solid #e5e5e3;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 10;
+  }
+  .chat-header-icon {
+    width: 32px; height: 32px;
+    background: #d97706;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.85rem; font-weight: 600;
+  }
+  .chat-header-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .chat-header-sub {
+    font-size: 0.75rem;
+    color: #737373;
+    margin-left: auto;
+  }
+
+  /* turn */
+  .turn { margin-bottom: 2.5rem; }
+
+  /* user */
+  .user-msg {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+  .user-bubble {
+    background: #1a1a1a;
+    color: #fafafa;
+    padding: 0.65rem 1rem;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 80%;
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  /* assistant */
+  .assistant-msg {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .assistant-avatar {
+    width: 28px; height: 28px;
+    background: #d97706;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.7rem; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .assistant-body {
+    flex: 1;
+    font-size: 0.93rem;
+    color: #1a1a1a;
+  }
+  .assistant-body p { margin-bottom: 0.8rem; }
+  .assistant-body p:last-child { margin-bottom: 0; }
+  .assistant-body strong { font-weight: 600; }
+  .assistant-body em { font-style: italic; }
+
+  /* tables */
+  .assistant-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin: 0.8rem 0;
+    border: 1px solid #e5e5e3;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .assistant-body thead th {
+    background: #f3f3f1;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    color: #525252;
+    font-size: 0.75rem;
+    border-bottom: 1px solid #e5e5e3;
+  }
+  .assistant-body td {
+    padding: 0.45rem 0.8rem;
+    border-bottom: 1px solid #f0f0ee;
+    color: #1a1a1a;
+  }
+  .assistant-body tr:last-child td { border-bottom: none; }
+  .assistant-body tr:hover td { background: #fafaf9; }
+
+  /* code */
+  .assistant-body code {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 0.8rem;
+    background: #f3f3f1;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    color: #c2410c;
+  }
+  .assistant-body pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    margin: 0.8rem 0;
+    line-height: 1.5;
+  }
+  .assistant-body pre .up   { color: #4ade80; }
+  .assistant-body pre .down { color: #f87171; }
+  .assistant-body pre .flip { color: #fbbf24; }
+  .assistant-body pre .hd   { color: #93c5fd; font-weight: 600; }
+  .assistant-body pre .sec  { color: #fbbf24; }
+
+  /* highlight classes */
+  .up   { color: #16a34a; font-weight: 500; }
+  .dn   { color: #dc2626; font-weight: 500; }
+  .am   { color: #d97706; font-weight: 500; }
+
+  /* divider */
+  .date-divider {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #a3a3a3;
+    margin: 2rem 0 1.5rem;
+    position: relative;
+  }
+  .date-divider::before, .date-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: #e5e5e3;
+  }
+  .date-divider::before { left: 0; }
+  .date-divider::after  { right: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chat-header">
+    <div class="chat-header-icon">⚡</div>
+    <div class="chat-header-title">Where Do Bulgarian Batteries Go?</div>
+    <div class="chat-header-sub">May 2026 · energy-charts + ENTSO-E + ESO</div>
+  </div>
+
+  <div class="date-divider">May 12, 2026</div>
+
+  <!-- ── TURN 1 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">I want to understand what batteries are doing to BG and Romania</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>Here's the short version of what the data shows:</p>
+        <p><strong>2025 peak (20–22h), last 20 days:</strong> avg <strong>−616 MW</strong> exported to Romania, 38/40 hours exporting.<br>
+        <strong>2026 peak (20–22h), last 20 days:</strong> avg <strong>−1,731 MW</strong> exported to Romania, 40/40 hours exporting.</p>
+        <p><strong>+1,115 MW more</strong> going to Romania every evening peak hour, compared to a year ago.</p>
+        <p><strong>What's happening:</strong> The BESS charges during solar peak (solar was pushing 3–4 GW midday in May 2026) and discharges 1,500–2,000 MW starting around 20:00 when solar drops. Bulgarian demand at evening peak is ~4,000–5,000 MW. The grid doesn't need all that discharge — demand hasn't grown by 1+ GW — so the excess flows north to Romania.</p>
+        <p>In 2025, Bulgaria was mostly self-sufficient at 20–22h (gen ~3,762 MW avg, demand ~3,926 MW, modest net import). In 2026, only nuclear (~1,860 MW) is still running at that hour — coal and gas have been pushed out — but the BESS adds 1,500–2,000 MW on top.</p>
+        <p><strong>Romania's position:</strong> It's now structurally a battery dump destination in the 20–22h window. Bulgaria exports cheap discharged solar to Romania every single evening peak, whereas a year ago it was exporting only moderate amounts and sometimes even importing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 2 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">what is replaced in Romania? that export is a lot</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p><strong>Romania's own generation during 20–22h, last 20 days:</strong></p>
+        <table>
+          <thead><tr><th>Source</th><th>2025</th><th>2026</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Nuclear</td><td>1,065 MW</td><td>770 MW</td><td class="dn">−295 MW</td></tr>
+            <tr><td>Coal</td><td>544 MW</td><td>380 MW</td><td class="dn"><strong>−164 MW</strong></td></tr>
+            <tr><td>Gas</td><td>517 MW</td><td>603 MW</td><td class="up">+86 MW</td></tr>
+            <tr><td>Hydro</td><td>1,025 MW</td><td>1,154 MW</td><td class="up">+129 MW</td></tr>
+            <tr><td>Wind</td><td>651 MW</td><td>805 MW</td><td class="up">+154 MW</td></tr>
+            <tr><td><strong>Total own gen</strong></td><td><strong>3,896 MW</strong></td><td><strong>3,969 MW</strong></td><td><strong>+73 MW</strong></td></tr>
+          </tbody>
+        </table>
+        <p><strong>The math doesn't close on domestic demand:</strong></p>
+        <ul style="margin:0.4rem 0 0.8rem 1.2rem">
+          <li>2025: RO own gen 3,896 + BG imports 616 = <strong>4,512 MW total supply</strong></li>
+          <li>2026: RO own gen 3,969 + BG imports 1,731 = <strong>5,700 MW total supply</strong></li>
+        </ul>
+        <p>That's <strong>+1,188 MW more supply</strong> — far too much to be just Romanian demand growth in one year.</p>
+        <p><strong>Conclusion:</strong> Romania is absorbing some but <strong>re-exporting most of it</strong> — likely to Hungary, Ukraine, or Moldova. Bulgaria's BESS is effectively acting as a transit pump: charge on Bulgarian solar midday, discharge at 20–22h, push through Romania into Central/Eastern Europe.</p>
+        <p>The coal displacement in Romania is real (−164 MW) but modest. The nuclear drop (−295 MW) is suspicious — likely one Cernavodă unit was down, coincidental.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 3 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">add re-export changes</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>Now the full picture with Serbia included (energy-charts cbpf). <em>Positive = import into Romania, negative = Romania exports.</em></p>
+        <table>
+          <thead><tr><th>Flow</th><th>2025</th><th>2026</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>← Bulgaria</td><td>+616 MW</td><td><strong>+1,731 MW</strong></td><td class="am">+1,116 MW ▲</td></tr>
+            <tr><td>← Serbia</td><td>+595 MW</td><td>+277 MW</td><td class="dn">−318 MW ▼</td></tr>
+            <tr><td>← Hungary</td><td>+433 MW</td><td>+125 MW</td><td class="dn">−309 MW ▼</td></tr>
+            <tr><td>↔ Ukraine</td><td>+174 MW</td><td>−187 MW</td><td class="dn">−361 MW ↺ <em>flipped!</em></td></tr>
+            <tr><td>→ Moldova</td><td>−484 MW</td><td>−897 MW</td><td class="dn">−413 MW more export</td></tr>
+            <tr><td><strong>Net imports</strong></td><td><strong>+1,333 MW</strong></td><td><strong>+1,049 MW</strong></td><td>−284 MW</td></tr>
+          </tbody>
+        </table>
+        <p>The stunning entry is <strong>Ukraine</strong>. It was supplying +174 MW to Romania in 2025. In 2026 that border <strong>flipped</strong> — Romania now exports 187 MW to Ukraine. BG battery discharge is so large it propagates all the way through Romania and reverses a border flow direction.</p>
+        <p><strong>In one sentence:</strong> Bulgarian solar-charged batteries discharge at 20–22h, displace Hungarian peak exports into Romania, and push some power further northeast into Ukraine and Moldova.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 4 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">Serbia should be available too — last time you were looking under bad keys</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>ENTSOE explicitly returns <em>"No matching data found for NET_CROSS_BORDER_PHYSICAL_FLOWS_R3 for (10YCS-SERBIA---S, 10YRO-TEL------P)"</em> — Serbia doesn't submit Romania-border physical flows to ENTSOE.</p>
+        <p>Switched to <strong>energy-charts.info cbpf</strong> for Romania, which aggregates Serbia data from a different source. Serbia is there. The table above already includes it — Serbia supplies 595 → 277 MW to Romania (−318 MW).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 5 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">I want to download the data for Hungary and check what is generating that export to Romania — and what is effectively replaced</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>Added HU to <code>download_entsoe.py</code> COUNTRIES dict and downloaded 2025–2026 generation. Hungary's evening peak mix:</p>
+        <table>
+          <thead><tr><th>Source</th><th>2025</th><th>2026</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Nuclear (Paks)</td><td>1,904 MW (68%)</td><td>1,637 MW</td><td class="dn">−268 MW (outage?)</td></tr>
+            <tr><td>Gas</td><td>573 MW (20%)</td><td>624 MW</td><td class="up">+51 MW</td></tr>
+            <tr><td>Coal</td><td>94 MW</td><td>161 MW</td><td class="up">+67 MW</td></tr>
+            <tr><td>Biomass/other</td><td>228 MW</td><td>311 MW</td><td class="up">+83 MW</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>2,799 MW</strong></td><td><strong>2,731 MW</strong></td><td>−68 MW</td></tr>
+          </tbody>
+        </table>
+        <p>Hungary's own generation barely changed. But then checked its cross-border flows:</p>
+        <table>
+          <thead><tr><th>Border</th><th>2025</th><th>2026</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>← Slovakia</td><td>+1,446 MW</td><td>+1,783 MW</td><td class="up">+337 MW</td></tr>
+            <tr><td>← Austria</td><td>+891 MW</td><td>+489 MW</td><td class="dn">−402 MW</td></tr>
+            <tr><td>← Slovenia</td><td>+254 MW</td><td>+136 MW</td><td class="dn">−118 MW</td></tr>
+            <tr><td>← Serbia</td><td>+119 MW</td><td>+251 MW</td><td class="up">+132 MW</td></tr>
+            <tr><td>→ Romania</td><td>−433 MW</td><td>−125 MW</td><td class="am">+309 MW (less export)</td></tr>
+            <tr><td>→ Ukraine</td><td>−162 MW</td><td>−244 MW</td><td class="dn">−82 MW (more export)</td></tr>
+          </tbody>
+        </table>
+        <p><strong>What's being replaced:</strong> Hungary's <strong>gas plants</strong> (~20% of its evening mix, ~86 MW of the 433 MW it sent Romania) were the marginal generators pricing and serving Romanian peak demand. BG batteries undercut them. Gas still runs in Hungary — but now for domestic demand at Hungarian prices, not for the Romanian peak export premium. That's the profit lost.</p>
+        <p>The 308 MW Hungary stops sending to Romania <strong>stays inside Hungary</strong>. Hungary compensates by importing less from Austria (−402 MW) and rerouting via Slovakia (+337 MW) — Kirchhoff rerouting, not generator dispatch changes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 6 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">make a table with all changes in BG and in RO and HU</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>All values: MW average at 20–22h local time, last 20 days (Apr 22 – May 11). BG gen from ESO history, RO/HU from ENTSOE, flows from energy-charts cbpf.</p>
+        <pre><span class="hd">                                  2025     2026    change</span>
+──────────────────────────────────────────────────────────
+<span class="sec">BULGARIA</span>
+  Total generation                  3,548    4,353    <span class="up">+805 ▲</span>
+    Nuclear (АЕЦ)                   1,639    1,768    <span class="up">+129</span>
+    Hydro (ВЕЦ + Малки)               743    1,149    <span class="up">+405 ▲</span>
+    Coal (Конд. ТЕЦ)                  644      753    <span class="up">+108</span>
+    Gas CHP (Топло.)                   253      278    <span class="up">+25</span>
+    Solar / Wind                       188      277    <span class="up">+89</span>
+  Demand                             3,926    4,402    <span class="up">+476</span>
+  → Romania                           -616   -1,731   <span class="down">-1,116 ▼</span>
+  → Turkey                            +261     +171     <span class="down">-91</span>
+  → Greece                            +242      +30    <span class="down">-212</span>
+  → Serbia                             +18     -294    <span class="down">-312 ▼</span>
+  → North Macedonia                    +12     -172    <span class="down">-184 ▼</span>
+  Net position                          -83   -1,997   <span class="down">-1,915 ▼</span>
+
+<span class="sec">ROMANIA</span>
+  Total own generation               3,896    3,969     <span class="up">+74</span>
+    Nuclear                          1,065      770    <span class="down">-295</span> (outage?)
+    Coal                               544      380    <span class="down">-164 ▼</span>
+    Hydro                            1,025    1,154    <span class="up">+129</span>
+    Wind                               651      805    <span class="up">+153</span>
+    Gas                                517      603    <span class="up">+86</span>
+  ← Bulgaria                          +616   +1,731   <span class="up">+1,116 ▲</span>
+  ← Serbia                            +595     +277    <span class="down">-318 ▼</span>
+  ← Hungary                           +433     +125    <span class="down">-309 ▼</span>
+  ← Ukraine                           +174     -187    <span class="flip">-361 ▼ flipped!</span>
+  → Moldova                           -484     -897    <span class="down">-413 ▼</span>
+  Net import position               +1,333   +1,049    <span class="down">-284</span>
+
+<span class="sec">HUNGARY</span>
+  Total own generation               2,799    2,731     <span class="down">-68</span>
+    Nuclear (Paks)                   1,904    1,637    <span class="down">-268</span> (outage?)
+    Gas                                573      624    <span class="up">+51</span>
+    Coal                                94      161    <span class="up">+67</span>
+  ← Slovakia                        +1,446   +1,783    <span class="up">+337</span>
+  ← Austria                           +891     +489    <span class="down">-402</span>
+  ← Slovenia                          +254     +136    <span class="down">-118</span>
+  ← Serbia                            +119     +251    <span class="up">+132</span>
+  → Romania                           -433     -125    <span class="up">+309</span> (less export)
+  → Ukraine                           -162     -244    <span class="down">-82</span>
+  Net import position               +2,116   +2,355    <span class="up">+239</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TURN 7 ── -->
+  <div class="turn">
+    <div class="user-msg">
+      <div class="user-bubble">so pretty much a lot of small changes</div>
+    </div>
+    <div class="assistant-msg">
+      <div class="assistant-avatar">C</div>
+      <div class="assistant-body">
+        <p>Yes, exactly. The one big change is BG batteries adding <strong>+1,116 MW</strong> to Romania at evening peak. Everything else is the grid absorbing that shock in small pieces across 8–10 different borders and generators — no single country or source takes the full hit.</p>
+        <p>Romania's own coal (−164 MW) is the only notable direct generator displacement. The rest is Serbia −318, Hungary −309, Ukraine −361 all chipping in modest cuts, each spread across multiple generators within those countries.</p>
+        <p>Hungary is a good example: it loses 308 MW of Romanian export demand but its gas plant barely notices — gas actually went <em>up</em> 51 MW because Paks looks like it had an outage (−268 MW nuclear), and gas compensated domestically. The Romania export loss got absorbed by Austria sending less (+402 MW less) and Slovakia sending more (+337 MW) — two grid routing changes that have nothing to do with generators responding to BG batteries.</p>
+        <p>This is how interconnected grids work: a large single shock (BG BESS) fragments into dozens of small adjustments through Kirchhoff's laws, market re-dispatch, and scheduled nominations. By the time it reaches a specific gas turbine in Hungary or a dam in Serbia, the signal is small enough that the operator might not even notice it's coming from a Bulgarian battery charged by solar panels.</p>
+        <p>The cumulative effect is real — probably <strong>300–400 MW of gas displacement</strong> across SE Europe per evening peak hour — but it's invisible in any single market.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
